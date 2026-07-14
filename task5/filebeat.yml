@@ -1,0 +1,16 @@
+filebeat.inputs:
+  - type: log
+    id: dpkg
+    tags: ["dpkg"]
+    enabled: true
+    paths:
+      - /var/log/dpkg.log
+    fields_under_root: true
+    processors:
+      - add_docker_metadata: ~
+
+output.logstash:
+  hosts: ["logstash:5044"]
+
+setup.template.enabled: false
+setup.ilm.enabled: false
